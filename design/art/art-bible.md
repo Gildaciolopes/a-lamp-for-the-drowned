@@ -1,0 +1,155 @@
+# A Lamp for the Drowned: art bible
+
+Status: em construção com o owner (passo 1 da ordem de construção, `game-brief.md` §12).
+Cada seção só é preenchida depois da escolha do owner. Regras gerais de desenho: skill
+`pixel-art-16x16`; este arquivo fixa o que é específico deste jogo e vence a skill onde
+divergir.
+
+| # | Item | Estado |
+|---|---|---|
+| 0 | Projeção (skill §1.1): razão topo/frente de objetos; tiles em rpg oblique 1:1 | **decidido: topo 1/2** |
+| 1 | Paleta fixa + variações entardecer/noite/amanhecer + teste de contraste | **decidido: A, Ardósia e Âmbar** |
+| 2 | Direção da luz e regras de sombreamento (facho como luz principal à noite) | **decidido: facho como luz direcional** |
+| 3 | Proporções do faroleiro (16x16, canvas 24x24, 4 direções) + lista de clipes | **decidido: faroleiro v2 + 47 frames** |
+| 4 | Estilo dos afogados e do farol | pendente |
+
+## 0. Projeção (owner, 2026-11-25: topo 1/2)
+
+- **Chão, tiles e falésia: rpg oblique 1:1** na grade 16x16 (topo e frente empilhados, 1 unidade
+  de altura = 16 px de frente).
+- **Objetos e props: topo = 1/2 da largura.** Caixote de 16 de largura: topo 8 linhas (contorno +
+  tampa + aresta) sobre frente de ~12. Barril de 12: tampa-elipse de 6 linhas. Farol de 32 de
+  largura: topo de 16 px (1 tile). **Todo prop usa essa mesma razão.**
+- Personagens (faroleiro, afogados) são chibi de frente/3 direções, sem razão de topo.
+- Topo = faixa mais clara; frente vertical = mais escura; aresta topo/frente = 1 linha escura.
+- Linhas inclinadas só 1:1 ou 2:1. Sombra projetada (skill §7, ref 03 passo 8): forma própria no
+  chão saindo do contato para baixo-direita, 2-3 linhas, ponta arredondada, cor `#6a5040` sobre areia
+  (mais escura e saturada que o chão); mesmo estilo em todos os props.
+- Prévia aprovada: `design/art/bible/projection.aseprite` (painel do meio);
+  `production/qa/evidence/art-bible/projection-*.png`. Refs: skill §1.1, cyangmou 29/30/32.
+
+## 1. Paleta (owner, 2026-11-25: A, Ardósia e Âmbar)
+
+Arquivo: `assets/palette/a-lamp.gpl` (32 cores, fixas; nada fora dela, conferir com
+`get_color_stats`). Fonte da prévia: `design/art/bible/palette-a.aseprite`; evidência em
+`production/qa/evidence/art-bible/palette-a-*.png` (aprovada pelo pixel-art-reviewer, rodada 6).
+
+| Rampa | Cores |
+|---|---|
+| Contorno | `#241a1e` (escuro quente, nunca preto) |
+| Noite / ardósia | `#0e1424` `#1b2438` `#2a3652` `#3e4f6e` `#5a6f8c` `#8296ad` |
+| Pedra | `#555a70` `#7d8296` |
+| Areia | `#6a5040` `#a0805a` `#d6bc8e` |
+| Grama | `#3d4a3a` `#5f6e48` |
+| Madeira | `#4a2e26` `#74463a` `#a06a4a` |
+| Ferrugem | `#7a2e2a` `#a8452f` `#d0603c` |
+| Lâmpada (âmbar) | `#a8641e` `#e0912e` `#f2b545` `#fbe39b` |
+| Creme | `#e9dfc6` |
+| Pele | `#c98c6c` `#e8b796` |
+| Afogado | `#6f9a96` `#a9cbc2` |
+| Rosa / roxo (céu) | `#c9868a` `#e8b3a8` `#4a2e4a` |
+
+### Fases (troca de paleta, só cores da tabela acima)
+
+| Papel | Entardecer | Noite | Amanhecer |
+|---|---|---|---|
+| Céu topo / meio / horizonte | `#4a2e4a` `#c9868a` `#f2b545` | `#0e1424` `#1b2438` `#2a3652` | `#8296ad` `#c9868a` `#e8b3a8` |
+| Mar fundo / horizonte / onda | `#3e4f6e` `#a06a4a` `#f2b545` | `#0e1424` `#1b2438` `#2a3652` | `#3e4f6e` `#5a6f8c` `#e9dfc6` |
+| Areia / sombra da areia | `#d6bc8e` `#a0805a` | `#2a3652` `#1b2438` | `#d6bc8e` `#a0805a` |
+| Pedra borda / base / sombra | `#a0805a` `#555a70` `#3e4f6e` | `#555a70` `#1b2438` `#0e1424` | `#8296ad` `#555a70` `#3e4f6e` |
+| Parede do farol luz / base / sombra | `#e9dfc6` `#e8b3a8` `#c9868a` | `#5a6f8c` `#3e4f6e` `#2a3652` | `#e9dfc6` `#e8b3a8` `#5a6f8c` |
+| Faixa e porta do farol | `#a8452f` `#7a2e2a` / `#a06a4a` `#74463a` | `#74463a` `#4a2e26` / `#4a2e26` `#241a1e` | como entardecer |
+| Lado sombra da ilhota (borda) | `#5a6f8c` | `#2a3652` | `#5a6f8c` |
+| Facho: fora / meio / núcleo | — | `#a8641e` `#e0912e` `#fbe39b` | — |
+| Lua, luar, estrelas | sol `#fbe39b` | lua `#8296ad`, estrelas `#5a6f8c` | sol `#fbe39b` |
+| Faroleiro casaco / sombra | `#a8452f` `#7a2e2a` | `#d0603c` `#a8452f` | `#a8452f` `#7a2e2a` |
+| Faroleiro boné | `#74463a` | `#74463a` | `#74463a` |
+| Faroleiro cabelo e calça | `#2a3652` | `#3e4f6e` | `#2a3652` |
+| Faroleiro pele | `#e8b796` `#c98c6c` | igual | igual |
+| Contorno de luar do faroleiro (lado esq. + topo do boné) | — | `#8296ad` | — |
+| Afogado (só à noite) cabeça no facho / corpo fora | — | `#a9cbc2` `#6f9a96` / `#6f9a96` `#2a3652` | — |
+
+### Regras de valor e contraste (medido, fórmula WCAG)
+- À noite ilhota e mar ficam próximos (1.5:1); só o que é quente salta. A ilhota sempre tem borda
+  clara de 1 px no topo (lado da luz) e só uma borda tom-de-mar no lado de sombra.
+- Faroleiro × chão: de dia casaco 3.2, pele 1.0, contorno 9.2 (o contorno e o boné carregam a
+  cabeça: **nunca afinar o contorno**); à noite casaco 3.1, pele 6.7, contorno de luar 4.0.
+- Troca consciente: à noite o casaco fica um passo mais claro (≥ 3:1), então é a segunda mancha
+  quente fora do facho. O facho continua sendo a única luz forte.
+- Afogado: cabeça no facho 8.9:1 contra o mar; corpo fora do facho escuro (some sem luz).
+
+## 2. Luz e sombreamento (owner, 2026-11-25: facho como luz direcional)
+
+Prévia aprovada: `design/art/bible/light-options.aseprite` (painel do meio);
+`production/qa/evidence/art-bible/light-options-*.png`. **Este jogo tem duas direções de luz** (decisão
+do owner, diverge da skill §4 "uma direção por jogo"; o art bible vence).
+
+1. **Luz fixa (dia, entardecer, amanhecer, e à noite fora do facho): cima-esquerda.** Topo claro,
+   luz à esquerda, sombra à direita; sombra projetada para baixo-direita (§0).
+2. **Noite fora do facho:** props na paleta noturna fria (rampa ardósia, detalhe mantido); faroleiro
+   legível (cores noturnas da §1 + contorno de luar de 1 px à esquerda e no topo do boné).
+3. **Dentro do facho o facho é a luz.** O objeto usa as cores de dia e é sombreado **a partir do lado
+   do farol**: plano iluminado de 2-3 px no lado do farol (1 tom acima da base), sombra do lado oposto,
+   realce da tampa/topo no canto voltado ao farol, e **borda contínua de 1 px `#fbe39b`** na aresta
+   interna voltada ao farol. Sombra projetada **oposta ao farol**, 1 tom só (`#6a5040` sobre o chão
+   iluminado).
+4. **Chão no facho:** 3 faixas `#a8641e` / `#e0912e` / núcleo `#fbe39b`, degraus 2:1; o facho termina em
+   degraus antes da face da falésia (outro plano). Forma final do facho: 8 ângulos desenhados (brief §10).
+
+**Custo assumido (owner):** cada sprite que pode estar no facho precisa da variante "iluminado pelo
+facho" para o lado de onde o facho vem. Como o farol é fixo, **props parados têm um lado só** (definido
+pela posição em relação ao farol): 1 variante extra. Personagens e objetos que se movem (faroleiro,
+afogados, tambor carregado) precisam dos dois lados: "facho pela direita" = sombreado espelhado + borda
+à direita; "facho pela esquerda" = sombreado de dia + borda à esquerda.
+
+Notas do revisor para a arte final: a borda creme pode ser interrompida 1 px nos frisos para não virar
+"neon"; bujão e metais dentro do facho em tom quente.
+
+## 3. Faroleiro (owner, 2026-11-25: faroleiro do painel de luz)
+
+Sprite base: `design/art/bible/keeper-v2.aseprite` (frente, perfil direito, costas; esquerda =
+perfil espelhado no motor). Evidência: `production/qa/evidence/art-bible/keeper-v2-*.png`
+(pixel-art-reviewer APROVADO rodada 3, depois editado à mão pelo owner). **É o modelo: não
+alterar sem o owner.**
+
+- 16 px de altura × 12 de largura, canvas 24x24, pés na última linha.
+- Boné marrom `#74463a` com aba em linha de contorno; cabelo curto `#2a3652` aparecendo sob o
+  boné nas 3 vistas; orelhas para fora na altura dos olhos (pele sombra); olhos 1x2; pescoço
+  pele sombra; casaco ferrugem com linhas de braço e mãos; calça azul-marinho, 2 linhas de perna.
+- Cores por fase: tabela da §1. À noite: contorno de luar (§1, §2). No facho: variante da §2,
+  dos dois lados (troca de paleta + borda, não conta como frame novo).
+
+### Clipes (owner: ~47 frames; adicionar frames sempre que um clipe não ficar bom)
+
+| Clipe | Frames | Direções | Total |
+|---|---|---|---|
+| parado (respirar) | 2 | baixo, direita, cima | 6 |
+| andar | 4 | 3 | 12 |
+| andar carregando tambor | 4 | 3 | 12 |
+| mirar o facho (manivela) | 3 | cima (de costas) | 3 |
+| acender / dar corda (ritual) | 4 | cima | 4 |
+| interagir: limpar lente, diário, rádio | 2 cada | baixo | 6 |
+| pescar (lançar, esperar) | 4 | direita | 4 |
+| **total** | | | **~47** |
+
+Notas do revisor para os clipes: no perfil, braço e pernas precisam ser separados ao animar
+andar e carregar; andar = passo + balanço do corpo de 1 px (skill §10).
+
+## 4. Afogados e farol
+
+Pendente.
+
+## Change log
+- 2026-11-25: arquivo criado. Opções de paleta A (32), B (32), C (27) APROVADAS pelo pixel-art-reviewer (A na rodada 6, C na 7, B na 10); B e C desviam do "azul noite/ardósia" do brief §10 (decisão do owner). Aguardando escolha.
+- 2026-11-25: skill atualizada (§1.1 projeção, §13 VFX, §14 UI); item 0 (projeção) adicionado. Opções 4:3 dimétrico, topo 1/2, topo 1/3 APROVADAS pelo pixel-art-reviewer (1/2 e 1/3 na rodada 2, 4:3 na 4). Aguardando escolha.
+- 2026-11-25: owner escolheu **projeção topo 1/2** e **paleta A**. Seções 0 e 1 preenchidas; `assets/palette/a-lamp.gpl` criado. Caixote e barril da prévia a refazer com as refs do owner (`design/art/refs/16x16/owner/`).
+- 2026-11-25: refs de props do owner (`owner/caixas.png` com destroços, `owner/barris.png`) salvas; skill §7/§8 atualizada (sombra projetada, caixote, barril, destroços).
+- 2026-11-25: barril de óleo do jogo = **tambor de aço vermelho** (owner); prévia em `design/art/bible/props-v2.aseprite`.
+- 2026-11-25: owner **aprovou** caixote (moldura + painel de ripas, frente rebaixada) e tambor de óleo vermelho, com sombra projetada (`design/art/bible/props-v2.aseprite`; revisor: caixote rodada 1, tambor rodada 1 após troca). São o padrão de qualidade/estilo para props.
+- 2026-11-25: item 2 (luz): 3 opções APROVADAS pelo pixel-art-reviewer (3 na rodada 3, 1 na 4, 2 na 7). Aguardando escolha.
+- 2026-11-25: owner escolheu **luz opção 2 (facho como luz direcional)**, aceitando 2 direções de luz e a variante extra por sprite. Seção 2 preenchida.
+- 2026-11-25: item 3 (faroleiro): opções A (chibi do template, boné), B (adulto, quepe com faixa, casaco ao joelho) e C (sueste de oleado, barra em sino) APROVADAS pelo pixel-art-reviewer (A na rodada 3, B na 6, C na 11). Prévia `design/art/bible/keeper-proportions.aseprite`. Aguardando escolha.
+- 2026-11-25: owner recusou as 3 opções do item 3 e preferiu o faroleiro do painel de luz (opção 2). Redesenhado na paleta de dia em 3 direções, com cabelo curto sob o boné (aparece só no perfil e na nuca): `design/art/bible/keeper-v2.aseprite`, APROVADO pelo pixel-art-reviewer na rodada 3. Aguardando aprovação do owner e da lista de clipes.
+- 2026-11-25: owner editou o sprite à mão (1 px no cabelo, barriga no perfil, queixo) e escolheu **boné marrom `#74463a`** (igual de dia e à noite) para separar do cabelo; ardósia reprovada pelo revisor (some no cabelo), creme e marrom aprovados. Tabela de fases atualizada. Lista de clipes ainda a decidir.
+- 2026-11-25: owner mostrou o cabelo abaixo do boné também na frente (edição à mão). Regra do cabelo: aparece nas 3 vistas.
+- 2026-11-25: owner fechou o item 3: faroleiro v2 e lista de clipes de ~47 frames, com frames extras liberados se um clipe não ficar bom. Seção 3 preenchida; brief §10 atualizado.

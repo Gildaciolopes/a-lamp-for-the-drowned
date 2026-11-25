@@ -1,0 +1,43 @@
+# Godot
+.godot/
+*.translation
+export_credentials.cfg
+*.tmp
+
+# Build / reports
+build/
+reports/
+
+# OS / editor
+.DS_Store
+.vscode/settings.json
+.idea/
+*.swp
+
+# Claude Code local
+.claude/settings.local.json
+.claude/worktrees/
+.claude/agent-memory/
+CLAUDE.local.md
+.alethe/
+production/session-state/
+
+# Devlog media (big, kept local)
+production/devlog/
+
+# Third-party reference images (owner-picked refs; study only, never ship)
+design/art/refs/**/*.png
+design/art/refs/**/*.jpg
+design/art/refs/**/*.gif
+design/art/refs/**/*.aseprite
+design/art/refs/**/erisesra/**/*.txt
+
+# Logs, test output, local tool state
+*.log
+.import/
+mono_crash.*
+.claude/scheduled_tasks*.json
+.claude/*.lock
+graphify-out/
+design/art/refs/**/*.pdf
+design/art/refs/**/Readme.txt

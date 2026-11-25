@@ -1,0 +1,36 @@
+GIMP Palette
+Name: A Lamp for the Drowned (A - Ardosia e Ambar)
+Columns: 8
+#
+ 36  26  30	#241a1e outline
+ 14  20  36	#0e1424 night 0
+ 27  36  56	#1b2438 night 1
+ 42  54  82	#2a3652 night 2
+ 62  79 110	#3e4f6e slate 3
+ 90 111 140	#5a6f8c slate 4
+130 150 173	#8296ad slate 5 / moonlight
+208  96  60	#d0603c rust light (night coat)
+ 85  90 112	#555a70 stone
+125 130 150	#7d8296 stone light
+106  80  64	#6a5040 sand dark
+160 128  90	#a0805a sand shadow
+214 188 142	#d6bc8e sand
+ 61  74  58	#3d4a3a grass dark
+ 95 110  72	#5f6e48 grass
+ 74  46  38	#4a2e26 wood dark
+116  70  58	#74463a wood
+160 106  74	#a06a4a wood light
+122  46  42	#7a2e2a rust dark
+168  69  47	#a8452f rust
+168 100  30	#a8641e lamp 0
+224 145  46	#e0912e lamp 1
+242 181  69	#f2b545 lamp 2
+251 227 155	#fbe39b lamp core
+233 223 198	#e9dfc6 cream
+201 140 108	#c98c6c skin shadow
+232 183 150	#e8b796 skin
+111 154 150	#6f9a96 drowned shadow
+169 203 194	#a9cbc2 drowned
+201 134 138	#c9868a pink
+232 179 168	#e8b3a8 pink light
+ 74  46  74	#4a2e4a dusk purple
