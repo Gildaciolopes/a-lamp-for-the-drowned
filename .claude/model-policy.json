@@ -1,0 +1,4 @@
+{
+  "allow_opus_subagents": true,
+  "note": "Game project: lead = Fable (alias), builders/reviewers = Opus, Sonnet only for tiny mechanical tasks. Read by ~/.claude/hooks/agent-model-guard.py."
+}

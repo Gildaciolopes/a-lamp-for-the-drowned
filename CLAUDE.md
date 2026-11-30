@@ -33,6 +33,20 @@ polished games first.
    `production/qa/evidence/` (`godot --path . --write-movie <dir>/f.png --fixed-fps 10 --quit-after 12`).
 7. Commits only when the owner asks. Conventional Commits (`feat:`, `fix:`, `docs:`...).
 
+## Models (owner rule for game projects, 2026-11-30)
+Games need more reasoning than ordinary code, pixel art most of all. This overrides the global
+"cheap subagents" default and the model column of the alethe block below.
+
+| Role | Model |
+|---|---|
+| Lead (main session: plan, design, integrate, final validation) | Fable, alias `fable` in `.claude/settings.json` (always the newest Fable) |
+| `builder`, `reviewer`, art/Godot/design agents | Opus (`model: opus` in `.claude/agents/*.md`; default subagent model `opus`) |
+| Sonnet | only tiny mechanical tasks: 1 file, no art, no gameplay logic, check is automatic (rename, typo, string key). Pass `model: "sonnet"` explicitly |
+| `scout` (haiku) | heavy read-only sweeps, unchanged |
+
+Any art or animation unit is never Sonnet. `fork` stays blocked (it would run on Fable).
+Opt-in is `.claude/model-policy.json` (read by `~/.claude/hooks/agent-model-guard.py`).
+
 ## Commands
 `make run` · `make editor` · `make import` (after new art/strings) · `make verify` (lint + gdUnit4 +
 headless check: the gate for every change) · `make export-web` (needs the "Web" preset; itch
