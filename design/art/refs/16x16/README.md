@@ -55,3 +55,10 @@ em 10-14 px, figura sem rosto), §6 (squash de blob), §7 (parede topo/frente), 
 |---|---|
 | owner/caixas.png | Caixote no topo ~1/2: tampa clara com painel de ripas verticais e moldura, lábio de luz entre tampa e frente, frente mais escura com moldura e painel rebaixado; empilha em módulos iguais (pilhas de 1-5); sombra de chão escura deslocada; selecionado = contorno claro de 1 px por fora. **Já traz os destroços**: caixote quebrado = 3-4 tábuas soltas em diagonal + lasca de 1-2 px, mesma paleta e mesma luz (serve de modelo para todo prop destrutível) |
 | owner/barris.png | Barril com barriga (mais largo no meio), aros de metal curvos acompanhando a elipse, aduelas com veio e luz na esquerda, tampa de tábuas com aro escuro; também tambor de aço e bombona; versões 1x pequenas leem pela silhueta + cor do aro |
+
+## Refs de afogados / fantasmas (2026-12-01, buscadas pelo lead a pedido do owner)
+
+Pasta `drowned/` (prévias públicas de packs do itch.io; só estudo, fora do git): snoblin (ghost-pixel-rpg),
+krinjl (ghost), rogarca (room-g16-ghost), quillgrafit, deepdive (undead-asset-pack), creasta, avosgrosimbourg.
+Lição: fantasma 16x16 que lê bem tem cabeça grande, rosto de 2 olhos, 3 tons em manchas grandes, silhueta
+limpa e contorno escuro; sem rosto vira borrão. Não copiar forma nem paleta.

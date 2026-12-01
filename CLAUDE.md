@@ -39,7 +39,7 @@ Games need more reasoning than ordinary code, pixel art most of all. This overri
 
 | Role | Model |
 |---|---|
-| Lead (main session: plan, design, integrate, final validation) | Fable, alias `fable` in `.claude/settings.json` (always the newest Fable) |
+| Lead (main session: plan, design, integrate, final validation) | Newest Fable. Pinned by ID in `.claude/settings.json` (`claude-fable-5-2`): on Claude Code 2.1.319 the alias `fable` still resolved to 5.1. Bump the ID when a newer Fable ships |
 | `builder`, `reviewer`, art/Godot/design agents | Opus (`model: opus` in `.claude/agents/*.md`; default subagent model `opus`) |
 | Sonnet | only tiny mechanical tasks: 1 file, no art, no gameplay logic, check is automatic (rename, typo, string key). Pass `model: "sonnet"` explicitly |
 | `scout` (haiku) | heavy read-only sweeps, unchanged |
@@ -58,7 +58,7 @@ src/                 game code (main.tscn = boot scene placeholder)
 tests/unit/          gdUnit4 suites (test_*.gd)
 locale/strings.csv   all text, en + pt_BR (Godot imports it into .translation files)
 assets/              hand-drawn art (.aseprite source + exported .png), audio, fonts
-design/              game-brief, itch-page, art bible (next), refs
+design/              game-brief, itch-page, art/art-bible.md, refs
 production/qa/evidence/   retained screenshots/GIFs; production/devlog/ (gitignored media)
 addons/gdUnit4/      test framework
 ```
@@ -70,5 +70,6 @@ than model training data: check the skills `godot-expert` / `godot-getting-start
 official docs before using an API you are unsure of.
 
 ## Next step
-Art bible (palette 24-32 colours, light direction, keeper proportions and clip list) with the
-owner, then build order step 2 in `design/game-brief.md` §12.
+Art bible (`design/art/art-bible.md`): items 0-3 decided (projection, palette A, beam as light,
+keeper v2 + 47-frame clip list) and the drowned style (item 4, sheet `drowned4`; 2 of 4 types drawn). Pending: lighthouse style, with the
+owner. Then build order step 2 in `design/game-brief.md` §12 (island screen + keeper walking).

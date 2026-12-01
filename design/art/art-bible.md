@@ -11,7 +11,7 @@ divergir.
 | 1 | Paleta fixa + variações entardecer/noite/amanhecer + teste de contraste | **decidido: A, Ardósia e Âmbar** |
 | 2 | Direção da luz e regras de sombreamento (facho como luz principal à noite) | **decidido: facho como luz direcional** |
 | 3 | Proporções do faroleiro (16x16, canvas 24x24, 4 direções) + lista de clipes | **decidido: faroleiro v2 + 47 frames** |
-| 4 | Estilo dos afogados e do farol | pendente |
+| 4 | Estilo dos afogados e do farol | afogados: **decidido: folha `drowned4`** (capuz e mulher com algas + spawn saindo da água; faltam 2 tipos); farol: pendente |
 
 ## 0. Projeção (owner, 2026-11-25: topo 1/2)
 
@@ -137,6 +137,30 @@ andar e carregar; andar = passo + balanço do corpo de 1 px (skill §10).
 
 ## 4. Afogados e farol
 
+### Afogados (owner, 2026-12-01: folha `drowned4`)
+
+Folha base: `design/art/bible/drowned4.aseprite`; evidência `production/qa/evidence/art-bible/drowned4-*.png`
+(pixel-art-reviewer APROVADA, rodada 5). Lotes anteriores (`drowned-*`, `drowned2-*`, `drowned3-*`) ficam só
+como histórico.
+
+- **Mesma construção do faroleiro:** 16 px de altura × 12 de largura no canvas 24x24, cabeça de ~10 linhas,
+  olhos 1x2 uma linha mais baixos (cabeça caída), contorno `#241a1e`, mãos dos lados, pés descalços.
+- **Tipos desenhados:** vulto de capuz (rosto pálido dentro do capuz, barra encharcada) e mulher (cabelo
+  escuro comprido em duas mechas, túnica longa). O brief §10 pede 4 tipos: faltam 2.
+- **Alga é a marca comum:** sobre a cabeça, com pontas de 1 px para fora da silhueta e um fio no corpo;
+  fica no mesmo lugar do spawn até a figura final. A figura final pinga (pixels de poça ao lado dos pés).
+- **Spawn (saindo da água):** ondulação → cabeça subindo → forma de água sem rosto, com água pela cintura →
+  figura revelada no mesmo lugar → figura final. Os 3 primeiros quadros são comuns a todos os tipos. A forma
+  de água e a poça não têm contorno embaixo.
+- **Cores:** noite: pano/corpo `#5a6f8c` `#3e4f6e`, rosto e pele `#6f9a96`, cabelo `#1b2438`, alga `#3d4a3a`
+  `#5f6e48`. No facho: pano `#6f9a96` `#3e4f6e`, pele `#a9cbc2`, alga `#5f6e48` com 1 brilho `#fbe39b`, borda
+  `#fbe39b` no lado do farol (interrompida onde há alga), faixa de sombra `#6a5040` do lado oposto.
+  A sombra noturna `#3e4f6e` substitui o `#2a3652` da tabela §1 (igual ao fundo, deixava o corpo oco).
+- **Pendente:** quadro intermediário entre a revelação e a figura final; mulher de perfil no facho; os outros
+  2 tipos; teste em jogo e sobre o núcleo do facho quando existirem tiles.
+
+### Farol
+
 Pendente.
 
 ## Change log
@@ -153,3 +177,10 @@ Pendente.
 - 2026-11-25: owner editou o sprite à mão (1 px no cabelo, barriga no perfil, queixo) e escolheu **boné marrom `#74463a`** (igual de dia e à noite) para separar do cabelo; ardósia reprovada pelo revisor (some no cabelo), creme e marrom aprovados. Tabela de fases atualizada. Lista de clipes ainda a decidir.
 - 2026-11-25: owner mostrou o cabelo abaixo do boné também na frente (edição à mão). Regra do cabelo: aparece nas 3 vistas.
 - 2026-11-25: owner fechou o item 3: faroleiro v2 e lista de clipes de ~47 frames, com frames extras liberados se um clipe não ficar bom. Seção 3 preenchida; brief §10 atualizado.
+- 2026-12-01: item 4 (afogados): opções A "vulto de pano", B "náufrago" e C "feito de água" desenhadas por builders (Opus) e APROVADAS pelo pixel-art-reviewer (A na rodada 2, C na 3, B na 4). Fontes `design/art/bible/drowned-{a,b,c}.aseprite`, evidência `production/qa/evidence/art-bible/drowned-*`. Pendências registradas: teste nas 3 faixas do facho e em jogo só quando existirem tiles; notas baixas do revisor a aplicar na opção escolhida. Aguardando escolha do owner.
+- 2026-12-01: owner recusou o 1º lote de afogados (`drowned-{a,b,c}`: "muito feio") e pediu refs. Refs de fantasmas 16x16 guardadas em `design/art/refs/16x16/drowned/` (fora do git). Lição: cabeça grande, rosto com 2 olhos, manchas grandes, mesma construção do faroleiro. 2º lote desenhado pelo lead: `design/art/bible/drowned2-{a,b,c}.aseprite`, evidência `production/qa/evidence/art-bible/drowned2-*`. A "vulto de pano" (capuz, rosto pálido, mãos juntas), B "náufraga" (cabelo molhado comprido, túnica), C "feito de água" (cabeça e ombros saindo de uma poça). pixel-art-reviewer: A APROVADA na rodada 3, B e C na rodada 4. Pendente de decisão do owner: sombra noturna `#3e4f6e` no lugar do `#2a3652` da tabela §1 (igual ao fundo, deixava o corpo oco). Notas baixas do revisor a aplicar na escolhida; teste no facho de 3 faixas e em jogo continua adiado até existirem tiles.
+- 2026-12-01: owner sobre o 2º lote: só a C ("saindo da água") ficou boa; A e B "sem personalidade"; pediu algas, sangue ou algo assim. 3º lote sobre a base C (cabeça e ombros saindo de uma poça sem contorno), pensado como tipos de afogado (brief §10), não opções excludentes: `design/art/bible/drowned3-{a,b,c}.aseprite`, evidência `production/qa/evidence/art-bible/drowned3-*`. A "algas" (alga como cabelo molhado, pontas fora da silhueta, fio até a poça), B "ferido" (um corte na testa, gotas separadas; sangue rosado `#c9868a` no facho), C "enroscado" (corda torcida, boia na poça, cracas). pixel-art-reviewer: A e C APROVADAS na rodada 2, B na rodada 3. Notas: B é a mais fraca à noite em 1x; C usa ~9 cores no facho (acentos); conferir em jogo o acento quente da corda contra o casaco do faroleiro.
+- 2026-12-01: owner sobre o 3º lote: gostou da figura com algas, mas quer de volta a identidade do vulto de capuz e da mulher (2º lote, A e B); a forma de água vira só o spawn ("sai com as algas e depois dá pra enxergar melhor"). 4ª folha: `design/art/bible/drowned4.aseprite`, evidência `production/qa/evidence/art-bible/drowned4-*`. Sequência de spawn: ondulação, cabeça subindo, forma de água com água pela cintura, figura revelada no lugar, figura final; quadros 1-3 compartilhados pelos tipos. A alga fica no mesmo lugar do spawn até a figura final (pontas fora da silhueta, fio no corpo) e a final pinga nos pés. pixel-art-reviewer: APROVADA na rodada 2. Notas baixas para a animação: um quadro intermediário entre a revelação e a final (sobe 4 px de uma vez); perfil da mulher no facho ainda não desenhado; ponta de alga do lado esquerdo não aparece nos perfis.
+- 2026-12-01: owner aprovou a direção da 4ª folha ("ficou bom assim") e pediu pés no vulto de capuz (só a mulher tinha). Barra fechada na linha 22 + dois pés descalços na 23, iguais aos da mulher, nas 4 células do vulto. pixel-art-reviewer: APROVADA na rodada 3.
+- 2026-12-01: owner pediu as mãos do vulto de capuz para os lados, como as da mulher (estavam juntas no meio). Braço de 2 px de cada lado com linha de separação e mão na ponta; no perfil, braço no meio do corpo. pixel-art-reviewer: APROVADA na rodada 5.
+- 2026-12-01: owner fechou o estilo dos afogados (folha `drowned4`); seção 4 preenchida. Próximo: farol.
