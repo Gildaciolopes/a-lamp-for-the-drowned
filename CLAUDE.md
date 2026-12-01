@@ -70,6 +70,7 @@ than model training data: check the skills `godot-expert` / `godot-getting-start
 official docs before using an API you are unsure of.
 
 ## Next step
-Art bible (`design/art/art-bible.md`): items 0-3 decided (projection, palette A, beam as light,
-keeper v2 + 47-frame clip list) and the drowned style (item 4, sheet `drowned4`; 2 of 4 types drawn). Pending: lighthouse style, with the
-owner. Then build order step 2 in `design/game-brief.md` §12 (island screen + keeper walking).
+Art bible (`design/art/art-bible.md`) is complete, items 0-4: projection, palette A, beam as
+light, keeper v2 + 47-frame clip list, drowned style (sheet `drowned4`; 2 of 4 types drawn) and
+lighthouse A (striped). Next: build order step 2 in `design/game-brief.md` §12 (island screen +
+keeper walking).

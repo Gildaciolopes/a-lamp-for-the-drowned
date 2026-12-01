@@ -11,7 +11,7 @@ divergir.
 | 1 | Paleta fixa + variações entardecer/noite/amanhecer + teste de contraste | **decidido: A, Ardósia e Âmbar** |
 | 2 | Direção da luz e regras de sombreamento (facho como luz principal à noite) | **decidido: facho como luz direcional** |
 | 3 | Proporções do faroleiro (16x16, canvas 24x24, 4 direções) + lista de clipes | **decidido: faroleiro v2 + 47 frames** |
-| 4 | Estilo dos afogados e do farol | afogados: **decidido: folha `drowned4`** (capuz e mulher com algas + spawn saindo da água; faltam 2 tipos); farol: pendente |
+| 4 | Estilo dos afogados e do farol | afogados: **decidido: folha `drowned4`** (capuz e mulher com algas + spawn saindo da água; faltam 2 tipos); farol: **decidido: opção A, listrado** |
 
 ## 0. Projeção (owner, 2026-11-25: topo 1/2)
 
@@ -58,7 +58,7 @@ Arquivo: `assets/palette/a-lamp.gpl` (32 cores, fixas; nada fora dela, conferir 
 | Areia / sombra da areia | `#d6bc8e` `#a0805a` | `#2a3652` `#1b2438` | `#d6bc8e` `#a0805a` |
 | Pedra borda / base / sombra | `#a0805a` `#555a70` `#3e4f6e` | `#555a70` `#1b2438` `#0e1424` | `#8296ad` `#555a70` `#3e4f6e` |
 | Parede do farol luz / base / sombra | `#e9dfc6` `#e8b3a8` `#c9868a` | `#5a6f8c` `#3e4f6e` `#2a3652` | `#e9dfc6` `#e8b3a8` `#5a6f8c` |
-| Faixa e porta do farol | `#a8452f` `#7a2e2a` / `#a06a4a` `#74463a` | `#74463a` `#4a2e26` / `#4a2e26` `#241a1e` | como entardecer |
+| Faixa e porta do farol | `#a8452f` `#7a2e2a` / `#a06a4a` `#74463a` | `#74463a` `#4a2e26` / `#a06a4a` `#74463a` | como entardecer |
 | Lado sombra da ilhota (borda) | `#5a6f8c` | `#2a3652` | `#5a6f8c` |
 | Facho: fora / meio / núcleo | — | `#a8641e` `#e0912e` `#fbe39b` | — |
 | Lua, luar, estrelas | sol `#fbe39b` | lua `#8296ad`, estrelas `#5a6f8c` | sol `#fbe39b` |
@@ -159,9 +159,24 @@ como histórico.
 - **Pendente:** quadro intermediário entre a revelação e a figura final; mulher de perfil no facho; os outros
   2 tipos; teste em jogo e sobre o núcleo do facho quando existirem tiles.
 
-### Farol
+### Farol (owner, 2026-12-01: opção A, listrado)
 
-Pendente.
+Sprite base: `design/art/bible/lighthouse-a.aseprite` (32x64; dia à esquerda, noite com a lâmpada acesa à
+direita); evidência `production/qa/evidence/art-bible/lighthouse-a-*.png` e `lighthouse-scale-*.png`
+(pixel-art-reviewer APROVADO, rodada 4). `lighthouse-b` (pedra) e `lighthouse-c` (com casinha) ficam só como
+histórico; a casinha não cabe em 32x64 na escala do faroleiro.
+
+- **Forma:** torre creme que alarga para baixo (16 → 18 → 20 px), 2 faixas ferrugem com curva de 1 px,
+  galeria redonda de pedra (elipse com piso em meia-lua, grade de postes que acompanha a curva), sala da
+  lanterna com 3 vidros (3|4|3), telhado ferrugem com a borda de baixo curva, base de pedra em degrau redondo.
+- **Porta:** interior 8x14 com topo arredondado, 5 px claros + 3 escuros, na altura do faroleiro (16 px). É o
+  alvo dos afogados: a faixa de baixo abre em volta dela.
+- **Cilindro:** 3 tons verticais (luz | base | sombra), luz de cima-esquerda; frentes da galeria e da base
+  mais escuras no terço direito.
+- **Lâmpada:** apagada de dia (lente creme/pedra); à noite vidros `#e0912e` `#a8641e` com núcleo `#fbe39b`,
+  única luz forte fora do facho.
+- **Pendente:** sombra projetada como sprite separado na camada do chão (com os tiles da ilha); teste em jogo
+  sobre a ilha e com o facho saindo da lanterna; conferir a porta noturna (2ª mancha quente) contra o facho.
 
 ## Change log
 - 2026-11-25: arquivo criado. Opções de paleta A (32), B (32), C (27) APROVADAS pelo pixel-art-reviewer (A na rodada 6, C na 7, B na 10); B e C desviam do "azul noite/ardósia" do brief §10 (decisão do owner). Aguardando escolha.
@@ -184,3 +199,5 @@ Pendente.
 - 2026-12-01: owner aprovou a direção da 4ª folha ("ficou bom assim") e pediu pés no vulto de capuz (só a mulher tinha). Barra fechada na linha 22 + dois pés descalços na 23, iguais aos da mulher, nas 4 células do vulto. pixel-art-reviewer: APROVADA na rodada 3.
 - 2026-12-01: owner pediu as mãos do vulto de capuz para os lados, como as da mulher (estavam juntas no meio). Braço de 2 px de cada lado com linha de separação e mão na ponta; no perfil, braço no meio do corpo. pixel-art-reviewer: APROVADA na rodada 5.
 - 2026-12-01: owner fechou o estilo dos afogados (folha `drowned4`); seção 4 preenchida. Próximo: farol.
+- 2026-12-01: item 4 (farol): refs em `design/art/refs/16x16/lighthouse/` (fora do git). Opções em 32x64, dia e noite: `design/art/bible/lighthouse-{a,b,c}.aseprite`, evidência `production/qa/evidence/art-bible/lighthouse-*`. A "listrado" (torre creme que alarga, 2 faixas ferrugem, galeria e base de pedra) e B "de pedra" (torre reta de pedra, 1 faixa creme, galeria de madeira) APROVADAS pelo pixel-art-reviewer na rodada 3; escala conferida com o faroleiro ao lado da porta (`lighthouse-scale-*`). C "com casa" reprovada na rodada 1 e não redesenhada: a casinha não cabe em 32x64 na escala do faroleiro (precisa de orçamento maior ou de virar prop separado: decisão do owner). Regras que saíram da revisão: porta com interior 8x14 (faroleiro tem 16 px); galeria como elipse com piso em meia-lua e grade; lâmpada apagada de dia; sombra projetada fica num sprite separado na camada do chão. Pendente de decisão do owner: porta noturna `#a06a4a`/`#74463a` (A) no lugar de `#4a2e26`/`#241a1e` da tabela §1; se B, parede de pedra no lugar do creme. Notas baixas para a arte final: postes da galeria, tom do lado direito da borda e da base, janelas da B.
+- 2026-12-01: owner escolheu o **farol A (listrado)**. Notas baixas do revisor aplicadas (postes da galeria acompanhando a curva, terço direito da borda e da base um tom mais escuro); APROVADO na rodada 4. Seção 4 (farol) preenchida; tabela §1: porta noturna passa a `#a06a4a` `#74463a` (a anterior se fundia com o contorno e com a faixa). Casinha do faroleiro (opção C) sem decisão do owner: fora do escopo até ele pedir. Art bible completo (itens 0-4); próximo: build order passo 2 (brief §12).

@@ -9,8 +9,8 @@ Work in progress, built in Godot 4.7. All art is hand-drawn pixel by pixel (16x1
 ![Keeper, front / side / back](production/qa/evidence/art-bible/keeper-v2-8x.png)
 
 ## Status
-Pre-production. Art bible (`design/art/art-bible.md`): projection, palette, light, the keeper
-and the drowned are decided; the lighthouse is next. Design: `design/game-brief.md`.
+Pre-production. Art bible (`design/art/art-bible.md`): projection, palette, light, the keeper,
+the drowned and the lighthouse are decided. Next: the island screen. Design: `design/game-brief.md`.
 
 ## Run
 Requires Godot 4.7.2 on `PATH`.
