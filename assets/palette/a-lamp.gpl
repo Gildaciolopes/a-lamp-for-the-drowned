@@ -18,6 +18,9 @@ Columns: 8
  61  74  58	#3d4a3a grass dark
  95 110  72	#5f6e48 grass
 138 154  90	#8a9a5a grass light
+132  81  46	#84512e earth
+176 114  58	#b0723a earth light
+ 36  43  64	#242b40 night earth
  74  46  38	#4a2e26 wood dark
 116  70  58	#74463a wood
 160 106  74	#a06a4a wood light
