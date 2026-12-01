@@ -62,3 +62,13 @@ Pasta `drowned/` (prévias públicas de packs do itch.io; só estudo, fora do gi
 krinjl (ghost), rogarca (room-g16-ghost), quillgrafit, deepdive (undead-asset-pack), creasta, avosgrosimbourg.
 Lição: fantasma 16x16 que lê bem tem cabeça grande, rosto de 2 olhos, 3 tons em manchas grandes, silhueta
 limpa e contorno escuro; sem rosto vira borrão. Não copiar forma nem paleta.
+
+## Refs do owner para a ilha (2026-12-01)
+
+Pasta `island/` (imagens de terceiros, só estudo, fora do git): `owner_topdown_forest.png`,
+`owner_lowpoly_lighthouse_island.png`, `owner_gif_1.gif` (vila costeira top-down), `owner_gif_2.gif`
+(bosque de outono). Pedido do owner: arbustos, poucas árvores e pedras, para a ilha ter mais vida.
+Lições: copa redonda em gomos com sombra escura no chão e tronco curto visível; pedra com plano de cima
+claro e base escura, e pedra no mar com espuma na linha d'água; borda da grama com lábio escuro; beira do
+mar com linha de espuma clara; ilha = platô de grama sobre anel de areia, pedras espalhadas na areia e
+dentro do mar, píer de madeira sobre estacas. Não copiar forma nem paleta.

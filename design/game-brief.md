@@ -147,3 +147,5 @@ daily seeds, more story fragments, Spanish.
   EN + PT-BR).
 - 2026-11-25: keeper frame budget ~40 → ~47, and more frames allowed whenever a clip does not
   look good (owner: quality over count). Clip list in `art/art-bible.md` §3.
+- 2026-12-01: island layout chosen by the owner: island in the centre of the screen, lighthouse in the
+  middle, pier to the south, sea on all four sides (grid in `design/art/island-screen-plan.md`).
