@@ -41,3 +41,6 @@ mono_crash.*
 graphify-out/
 design/art/refs/**/*.pdf
 design/art/refs/**/Readme.txt
+
+# Python
+__pycache__/

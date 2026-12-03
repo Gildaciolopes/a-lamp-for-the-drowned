@@ -49,6 +49,8 @@ const SPRITES := {
 		if is_node_ready():
 			_paint()
 
+var _props: Array[Sprite2D] = []
+
 @onready var _sea: TileMapLayer = $Sea
 @onready var _shore: TileMapLayer = $Shore
 @onready var _grass: TileMapLayer = $Grass
@@ -95,8 +97,9 @@ func _paint() -> void:
 	_pier.visible = pier_cell != IslandTiles.INVALID
 	_pier.texture = SPRITES["pier"][source]
 	_pier.position = pier_cell * TILE
-	for child in _actors.get_children():
-		child.queue_free()
+	for old in _props:
+		old.queue_free()
+	_props.clear()
 	for prop in layout.props:
 		var sprite := Sprite2D.new()
 		sprite.texture = SPRITES[prop["id"]][source]
@@ -104,3 +107,13 @@ func _paint() -> void:
 		sprite.offset = Vector2(0, -sprite.texture.get_height())
 		sprite.position = prop["at"]
 		_actors.add_child(sprite)
+		_props.append(sprite)
+
+
+## Adds a character to the y-sorted layer shared with the props. Its `position` is its feet.
+func add_actor(actor: Node2D) -> void:
+	_actors.add_child(actor)
+
+
+func can_stand(point: Vector2i) -> bool:
+	return IslandWalk.can_stand(layout, point)
