@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="IslandLayout" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/island/island_layout.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+rows = PackedStringArray("~~~1~~~~~~~~~~~3~~~~", "~~~~~~........~~~~~~", "~2~~...gggggg...~~~4", "~~~..gggagggggg..~~~", "~~~..gggegggdgg..~~~", "3~~..gngmSSnmgg..~~~", "~~~~............~~1~", "~~~~~~...PP...~~~~~~", "~~56~~~~~~~~~~~~2~~~", "~~~~~~~4~~~~~~~~~~~1", "~3~~~~~~~~~~~1~~~~~~", "~~~~~~~~~~~~~~~~~~~~")
+props = Array[Dictionary]([{
+"id": "lighthouse",
+"at": Vector2i(146, 80)
+}, {
+"id": "tree",
+"at": Vector2i(92, 78)
+}, {
+"id": "bush",
+"at": Vector2i(186, 62)
+}, {
+"id": "rocks",
+"at": Vector2i(204, 78)
+}, {
+"id": "sapling",
+"at": Vector2i(120, 46)
+}, {
+"id": "rock-mid",
+"at": Vector2i(178, 75)
+}, {
+"id": "sea-rock",
+"at": Vector2i(38, 130)
+}, {
+"id": "sea-rock",
+"at": Vector2i(280, 40)
+}])

@@ -1,8 +1,9 @@
 extends Node2D
-## Boot scene placeholder: shows the localized title until the real title screen exists.
+## Boot scene: the island screen. `-- --night` on the command line shows the night tiles
+## (used for evidence captures until the night cycle exists).
 
-@onready var _title: Label = $Title
+@onready var _island: Node2D = $Island
 
 
 func _ready() -> void:
-	_title.text = tr("GAME_TITLE")
+	_island.night = "--night" in OS.get_cmdline_user_args()
