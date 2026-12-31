@@ -39,6 +39,11 @@ static func walk_frame(seconds_walking: float, fps: float) -> int:
 	return int(seconds_walking * fps) % WALK_FRAMES
 
 
-## Row of the 3-row sheets (down, right, up) for a facing; left reuses the right row, mirrored.
-static func sheet_row(facing_now: Facing) -> int:
-	return 1 if facing_now == Facing.LEFT else int(facing_now)
+## Row of a sheet for a facing. Sheets draw 3 facings (down, right, up: left reuses the right
+## row, mirrored) or 4 (left has its own row, for looks with a fixed light side).
+static func sheet_row(facing_now: Facing, facings_drawn := 3) -> int:
+	return 1 if mirrored(facing_now, facings_drawn) else int(facing_now)
+
+
+static func mirrored(facing_now: Facing, facings_drawn := 3) -> bool:
+	return facing_now == Facing.LEFT and facings_drawn < 4

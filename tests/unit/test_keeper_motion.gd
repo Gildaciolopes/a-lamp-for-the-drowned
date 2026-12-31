@@ -48,3 +48,10 @@ func test_walk_frames_loop() -> void:
 func test_left_uses_the_right_row() -> void:
 	assert_int(KeeperMotion.sheet_row(F.LEFT)).is_equal(1)
 	assert_int(KeeperMotion.sheet_row(F.UP)).is_equal(2)
+
+
+func test_sheet_with_four_facings_has_its_own_left_row() -> void:
+	assert_int(KeeperMotion.sheet_row(F.LEFT, 4)).is_equal(3)
+	assert_bool(KeeperMotion.mirrored(F.LEFT, 4)).is_false()
+	assert_bool(KeeperMotion.mirrored(F.LEFT)).is_true()
+	assert_bool(KeeperMotion.mirrored(F.RIGHT)).is_false()

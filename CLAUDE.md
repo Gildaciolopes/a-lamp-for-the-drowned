@@ -74,4 +74,4 @@ Art bible (`design/art/art-bible.md`) is complete, items 0-4. Build order step 2
 §12) is in game: island screen (`src/island/`, layout `data/island.tres`, day and night) and the keeper
 walking (`src/keeper/`, `data/keeper.tres`). Game textures are cut from the approved sheets by
 `tools/pack_island.py` / `tools/pack_keeper.py`. Open on this step: lighthouse ground shadow, sea and
-foam animation, crate and oil drum at night, night/beam variants of the keeper. Then step 3 of §12.
+foam animation, crate and oil drum at night, beam variant of the keeper (night variant is in: `keeper-night.aseprite`). Then step 3 of §12.

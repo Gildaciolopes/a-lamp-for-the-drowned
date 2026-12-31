@@ -1,10 +1,25 @@
 extends Node2D
 ## The keeper on the island screen. `position` is the feet (bottom centre of the sprite).
 
-const IDLE := preload("res://assets/keeper/keeper-idle.png")
-const WALK := preload("res://assets/keeper/keeper-walk.png")
+## night -> [idle texture, walk texture, facings drawn]. By day left is the right profile mirrored;
+## at night the moonlight rim stays on the screen-left side, so left has its own cells.
+const LOOKS := {
+	false:
+	[
+		preload("res://assets/keeper/keeper-idle.png"),
+		preload("res://assets/keeper/keeper-walk.png"),
+		3
+	],
+	true:
+	[
+		preload("res://assets/keeper/keeper-idle-night.png"),
+		preload("res://assets/keeper/keeper-walk-night.png"),
+		4
+	],
+}
 
 @export var stats: KeeperStats
+@export var night := false
 ## Vector2i -> bool: may the feet stand there? Set by the screen that owns the keeper.
 var can_stand := func(_point: Vector2i) -> bool: return true
 
@@ -30,15 +45,17 @@ func _physics_process(delta: float) -> void:
 
 
 func _show(moving: bool) -> void:
-	var row := KeeperMotion.sheet_row(_facing)
-	_sprite.flip_h = _facing == KeeperMotion.Facing.LEFT
+	var look: Array = LOOKS[night]
+	var facings: int = look[2]
+	var row := KeeperMotion.sheet_row(_facing, facings)
+	_sprite.flip_h = KeeperMotion.mirrored(_facing, facings)
 	if moving:
-		_sprite.texture = WALK
+		_sprite.texture = look[1]
 		_sprite.hframes = KeeperMotion.WALK_FRAMES
-		_sprite.vframes = 3
+		_sprite.vframes = facings
 		_sprite.frame_coords = Vector2i(KeeperMotion.walk_frame(_walking_for, stats.walk_fps), row)
 	else:
-		_sprite.texture = IDLE
-		_sprite.hframes = 3
+		_sprite.texture = look[0]
+		_sprite.hframes = facings
 		_sprite.vframes = 1
 		_sprite.frame_coords = Vector2i(row, 0)
